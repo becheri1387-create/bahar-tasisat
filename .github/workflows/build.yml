@@ -1,64 +1,318 @@
-name: Build Bahar APK
-on: [push, workflow_dispatch]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-      - name: Build Android APK
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
-          cat << 'EOF' > package.json
-          {
-            "name": "bahar-tasisat",
-            "version": "1.0.0",
-            "dependencies": {
-              "@capacitor/android": "6.1.2",
-              "@capacitor/app": "6.0.1",
-              "@capacitor/core": "6.1.2",
-              "@capacitor/filesystem": "6.0.1",
-              "@capacitor/share": "6.0.1"
-            },
-            "devDependencies": {
-              "@capacitor/cli": "6.1.2"
-            }
-          }
-          EOF
-          cat << 'EOF' > capacitor.config.json
-          {
-            "appId": "com.bahar.tasisat",
-            "appName": "Bahar Tasisat",
-            "webDir": "www"
-          }
-          EOF
-          npm install --no-audit --no-fund
-          npx cap add android
-          node -e '
-            const fs = require("fs");
-            if (fs.existsSync("icon.png")) {
-              ["mdpi","hdpi","xhdpi","xxhdpi","xxxhdpi"].forEach(d => {
-                const dir = `android/app/src/main/res/mipmap-${d}`;
-                fs.mkdirSync(dir, { recursive: true });
-                fs.copyFileSync("icon.png", `${dir}/ic_launcher.png`);
-                fs.copyFileSync("icon.png", `${dir}/ic_launcher_round.png`);
-                fs.copyFileSync("icon.png", `${dir}/ic_launcher_foreground.png`);
-              });
-            }
-          '
-          sed -i 's/>Bahar Tasisat</>تاسیسات و تعمیرات بهار</g' android/app/src/main/res/values/strings.xml
-          npx cap sync android
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Bahar-Tasisat-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تاسیسات و تعمیرات بهار</title>
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --accent: #10b981;
+    --danger: #ef4444;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+  
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: #fff;
+    padding: 22px 18px 26px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .app-title { font-size: 19px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+  .date-badge { background: rgba(255,255,255,0.15); padding: 5px 10px; border-radius: 20px; font-size: 11px; }
+  
+  /* Stats Grid */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .stat-box { background: rgba(255,255,255,0.12); backdrop-filter: blur(6px); padding: 10px 8px; border-radius: 14px; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
+  .stat-label { font-size: 10px; color: #bae6fd; margin-bottom: 4px; }
+  .stat-val { font-size: 13px; font-weight: bold; color: #fff; }
+  .stat-val.profit { color: #6ee7b7; }
+
+  /* Container & Cards */
+  .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.05); border: 1px solid var(--border); }
+  .card-title { font-size: 15px; font-weight: bold; color: var(--primary-dark); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+
+  /* Forms */
+  .form-group { margin-bottom: 10px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: bold; }
+  input, select {
+    width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 12px;
+    font-size: 14px; background: #f8fafc; color: var(--text); outline: none; transition: 0.2s;
+  }
+  input:focus { border-color: var(--primary); background: #fff; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(2,132,199,0.25); }
+  .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.25); }
+  .btn-outline { background: #e0f2fe; color: var(--primary-dark); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+
+  /* List Items */
+  .item {
+    display: flex; justify-content: space-between; align-items: center; padding: 12px;
+    background: #f8fafc; border-radius: 12px; margin-bottom: 8px; border-right: 4px solid var(--primary);
+  }
+  .item.sale { border-right-color: var(--accent); }
+  .item-info h4 { font-size: 14px; margin-bottom: 3px; }
+  .item-info p { font-size: 11px; color: var(--muted); }
+  .item-price { text-align: left; }
+  .item-price span { display: block; font-weight: bold; font-size: 13px; color: var(--text); }
+  .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; margin-top: 4px; cursor: pointer; }
+
+  /* Bottom Nav */
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 4px; box-shadow: 0 -4px 15px rgba(0,0,0,0.05); z-index: 50;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); font-size: 12px; font-weight: bold;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; cursor: pointer;
+  }
+  .nav-btn.active { color: var(--primary); }
+  .nav-icon { font-size: 18px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="app-title">🔧 تاسیسات و تعمیرات بهار</div>
+    <div class="date-badge" id="todayDate">امروز</div>
+  </div>
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-label">کل خریدها</div>
+      <div class="stat-val" id="totalBuy">۰ تومان</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">فروش و خدمات</div>
+      <div class="stat-val" id="totalSell">۰ تومان</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">سود خالص</div>
+      <div class="stat-val profit" id="totalProfit">۰ تومان</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- بخش خرید -->
+  <div id="tab-buy" class="section active">
+    <div class="card">
+      <div class="card-title"><span>🛒 ثبت خرید جدید (قطعات و لوازم)</span></div>
+      <div class="form-group">
+        <label>نام کالا / قطعه</label>
+        <input type="text" id="buyName" placeholder="مثلاً: شیر توپی ۱/۲، لوله سفید...">
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>تعداد / متراژ</label>
+          <input type="number" id="buyQty" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label>قیمت واحد (تومان)</label>
+          <input type="number" id="buyPrice" placeholder="150000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>فروشنده یا توضیحات (اختیاری)</label>
+        <input type="text" id="buyNote" placeholder="نام فروشگاه یا فاکتور">
+      </div>
+      <button class="btn btn-primary" onclick="addRecord('buy')">+ ثبت خرید</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📋 لیست خریدهای ثبت‌شده</span>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ چاپ / PDF</button>
+      </div>
+      <div id="buyList"><div class="empty">هنوز خریدی ثبت نشده است.</div></div>
+    </div>
+  </div>
+
+  <!-- بخش فروش و تعمیرات -->
+  <div id="tab-sell" class="section">
+    <div class="card">
+      <div class="card-title"><span>🛠️ ثبت فروش یا اجرت تعمیرات</span></div>
+      <div class="form-group">
+        <label>شرح خدمات یا کالای فروخته‌شده</label>
+        <input type="text" id="sellName" placeholder="مثلاً: نصب پکیج، تعویض شیرآلات...">
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>تعداد</label>
+          <input type="number" id="sellQty" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label>مبلغ دریافتی واحد (تومان)</label>
+          <input type="number" id="sellPrice" placeholder="500000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>نام مشتری / آدرس (اختیاری)</label>
+        <input type="text" id="sellNote" placeholder="نام مشتری یا شماره تماس">
+      </div>
+      <button class="btn btn-accent" onclick="addRecord('sell')">+ ثبت درآمد / فروش</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>💰 لیست فروش و خدمات</span>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ چاپ / PDF</button>
+      </div>
+      <div id="sellList"><div class="empty">هنوز موردی ثبت نشده است.</div></div>
+    </div>
+  </div>
+
+  <!-- بخش پشتیبان‌گیری -->
+  <div id="tab-backup" class="section">
+    <div class="card">
+      <div class="card-title"><span>💾 مدیریت اطلاعات و پشتیبان‌گیری</span></div>
+      <p style="font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:14px;">
+        تمام حساب‌ها به صورت خودکار داخل حافظه گوشی ذخیره می‌شوند. برای اطمینان می‌توانید فایل پشتیبان تهیه کنید.
+      </p>
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="exportData()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+      <label class="btn btn-outline" style="cursor:pointer;">
+        ⬆️ بازگردانی فایل پشتیبان
+        <input type="file" accept=".json" style="display:none" onchange="importData(event)">
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="switchTab('buy', this)"><span class="nav-icon">🛒</span>خرید قطعات</button>
+  <button class="nav-btn" onclick="switchTab('sell', this)"><span class="nav-icon">🛠️</span>فروش و تعمیرات</button>
+  <button class="nav-btn" onclick="switchTab('backup', this)"><span class="nav-icon">💾</span>پشتیبان‌گیری</button>
+</div>
+
+<script>
+  let records = JSON.parse(localStorage.getItem('bahar_records') || '[]');
+  document.getElementById('todayDate').innerText = new Date().toLocaleDateString('fa-IR');
+
+  function toFa(num) {
+    return Number(num).toLocaleString('fa-IR');
+  }
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function addRecord(type) {
+    const name = document.getElementById(type + 'Name').value.trim();
+    const qty = Number(document.getElementById(type + 'Qty').value) || 1;
+    const price = Number(document.getElementById(type + 'Price').value) || 0;
+    const note = document.getElementById(type + 'Note').value.trim();
+
+    if (!name || price <= 0) {
+      alert('لطفاً نام کالا/خدمات و مبلغ را وارد کنید.');
+      return;
+    }
+
+    records.unshift({
+      id: Date.now(),
+      type,
+      name,
+      qty,
+      price,
+      total: qty * price,
+      note,
+      date: new Date().toLocaleDateString('fa-IR')
+    });
+
+    localStorage.setItem('bahar_records', JSON.stringify(records));
+    document.getElementById(type + 'Name').value = '';
+    document.getElementById(type + 'Price').value = '';
+    document.getElementById(type + 'Note').value = '';
+    document.getElementById(type + 'Qty').value = '1';
+    render();
+  }
+
+  function delRecord(id) {
+    if (!confirm('این مورد حذف شود؟')) return;
+    records = records.filter(r => r.id !== id);
+    localStorage.setItem('bahar_records', JSON.stringify(records));
+    render();
+  }
+
+  function render() {
+    let buySum = 0, sellSum = 0;
+    const buyHtml = [], sellHtml = [];
+
+    records.forEach(r => {
+      const card = `
+        <div class="item ${r.type === 'sell' ? 'sale' : ''}">
+          <div class="item-info">
+            <h4>${r.name} (${toFa(r.qty)} عدد)</h4>
+            <p>${r.date} ${r.note ? '• ' + r.note : ''}</p>
+          </div>
+          <div class="item-price">
+            <span>${toFa(r.total)} تومان</span>
+            <button class="del-btn" onclick="delRecord(${r.id})">حذف</button>
+          </div>
+        </div>`;
+      if (r.type === 'buy') { buySum += r.total; buyHtml.push(card); }
+      else { sellSum += r.total; sellHtml.push(card); }
+    });
+
+    document.getElementById('totalBuy').innerText = toFa(buySum) + ' تومان';
+    document.getElementById('totalSell').innerText = toFa(sellSum) + ' تومان';
+    document.getElementById('totalProfit').innerText = toFa(sellSum - buySum) + ' تومان';
+    document.getElementById('buyList').innerHTML = buyHtml.length ? buyHtml.join('') : '<div class="empty">هنوز خریدی ثبت نشده است.</div>';
+    document.getElementById('sellList').innerHTML = sellHtml.length ? sellHtml.join('') : '<div class="empty">هنوز موردی ثبت نشده است.</div>';
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'bahar-backup.json';
+    a.click();
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (Array.isArray(data)) {
+          records = data;
+          localStorage.setItem('bahar_records', JSON.stringify(records));
+          render();
+          alert('اطلاعات با موفقیت بازیابی شد.');
+        }
+      } catch { alert('فایل نامعتبر است.'); }
+    };
+    reader.readAsText(file);
+  }
+
+  render();
+</script>
+</body>
+</html>
