@@ -12,7 +12,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Build Android APK
         run: |
           mkdir -p www
@@ -44,7 +43,6 @@ jobs:
           npx cap add android
           node -e '
             const fs = require("fs");
-            const path = require("path");
             if (fs.existsSync("icon.png")) {
               ["mdpi","hdpi","xhdpi","xxhdpi","xxxhdpi"].forEach(d => {
                 const dir = `android/app/src/main/res/mipmap-${d}`;
