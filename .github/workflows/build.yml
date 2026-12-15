@@ -12,10 +12,11 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Android APK
+      - name: Build Offline Android APK
         run: |
           mkdir -p www
           cp index.html www/index.html
+          curl -sL "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" -o www/html2pdf.js
           cat << 'EOF' > package.json
           {
             "name": "bahar-tasisat",
