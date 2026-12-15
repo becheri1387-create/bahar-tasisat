@@ -13,16 +13,48 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - name: Build APK
+      - name: Build Android APK
         run: |
-          sudo apt-get update && sudo apt-get install -y python3-pil
           mkdir -p www
           cp index.html www/index.html
-          printf '{"name":"bahar-tasisat","version":"1.0.0","dependencies":{"@capacitor/android":"^6.0.0","@capacitor/app":"^6.0.0","@capacitor/core":"^6.0.0","@capacitor/filesystem":"^6.0.0","@capacitor/share":"^6.0.0"},"devDependencies":{"@capacitor/cli":"^6.0.0"}}' > package.json
-          printf '{"appId":"com.bahar.tasisat","appName":"Bahar Tasisat","webDir":"www"}' > capacitor.config.json
-          npm install
+          cat << 'EOF' > package.json
+          {
+            "name": "bahar-tasisat",
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/android": "6.1.2",
+              "@capacitor/app": "6.0.1",
+              "@capacitor/core": "6.1.2",
+              "@capacitor/filesystem": "6.0.1",
+              "@capacitor/share": "6.0.1"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "6.1.2"
+            }
+          }
+          EOF
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.bahar.tasisat",
+            "appName": "Bahar Tasisat",
+            "webDir": "www"
+          }
+          EOF
+          npm install --no-audit --no-fund
           npx cap add android
-          python3 -c "from PIL import Image; import os; img=Image.open('icon.png').convert('RGBA'); [os.makedirs(f'android/app/src/main/res/mipmap-{k}',exist_ok=True) or [img.resize((s,s)).save(f'android/app/src/main/res/mipmap-{k}/{n}.png') for n in ['ic_launcher','ic_launcher_round','ic_launcher_foreground']] for k,s in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]]"
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            if (fs.existsSync("icon.png")) {
+              ["mdpi","hdpi","xhdpi","xxhdpi","xxxhdpi"].forEach(d => {
+                const dir = `android/app/src/main/res/mipmap-${d}`;
+                fs.mkdirSync(dir, { recursive: true });
+                fs.copyFileSync("icon.png", `${dir}/ic_launcher.png`);
+                fs.copyFileSync("icon.png", `${dir}/ic_launcher_round.png`);
+                fs.copyFileSync("icon.png", `${dir}/ic_launcher_foreground.png`);
+              });
+            }
+          '
           sed -i 's/>Bahar Tasisat</>تاسیسات و تعمیرات بهار</g' android/app/src/main/res/values/strings.xml
           npx cap sync android
           cd android
