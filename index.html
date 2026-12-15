@@ -448,7 +448,7 @@
     <div class="card">
       <div class="card-title">
         <span>📋 لیست خریدهای ثبت‌شده</span>
-        <button class="btn btn-outline btn-sm" id="btn-pdf-buy" onclick="exportPDF('buy')">📄 خروجی PDF</button>
+        <button class="btn btn-outline btn-sm" id="btn-pdf-buy" onclick="exportPDF('buy')">📄 ذخیره PDF</button>
       </div>
       <div class="filter-bar">
         <select id="filter-buy" onchange="render()"></select>
@@ -489,7 +489,7 @@
     <div class="card">
       <div class="card-title">
         <span>📋 لیست فروش‌های ثبت‌شده</span>
-        <button class="btn btn-outline btn-sm" id="btn-pdf-sell" onclick="exportPDF('sell')">📄 خروجی PDF</button>
+        <button class="btn btn-outline btn-sm" id="btn-pdf-sell" onclick="exportPDF('sell')">📄 ذخیره PDF</button>
       </div>
       <div class="filter-bar">
         <select id="filter-sell" onchange="render()"></select>
@@ -530,7 +530,7 @@
     <div class="card">
       <div class="card-title">
         <span>📋 لیست تعمیرات ثبت‌شده</span>
-        <button class="btn btn-outline btn-sm" id="btn-pdf-repair" onclick="exportPDF('repair')">📄 خروجی PDF</button>
+        <button class="btn btn-outline btn-sm" id="btn-pdf-repair" onclick="exportPDF('repair')">📄 ذخیره PDF</button>
       </div>
       <div class="filter-bar">
         <select id="filter-repair" onchange="render()"></select>
@@ -585,7 +585,7 @@
     <div class="card">
       <div class="card-title">
         <span>📊 تراز مالی و گزارش کلی ماهانه</span>
-        <button class="btn btn-outline btn-sm" id="btn-pdf-all" onclick="exportPDF('all')">📄 PDF تراز کلی</button>
+        <button class="btn btn-outline btn-sm" id="btn-pdf-all" onclick="exportPDF('all')">📄 ذخیره PDF تراز</button>
       </div>
       <div class="filter-bar">
         <select id="filter-all" onchange="renderSummary()"></select>
@@ -618,7 +618,7 @@
     <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">
       اطلاعات به صورت خودکار در حافظه گوشی ذخیره می‌شوند. برای انتقال یا اطمینان فایل پشتیبان بگیرید.
     </p>
-    <button class="btn btn-primary" style="margin-bottom:10px;" onclick="exportJSON()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+    <button class="btn btn-primary" style="margin-bottom:10px;" onclick="exportJSON()">⬇️ ذخیره فایل پشتیبان (JSON)</button>
     <label class="btn btn-outline" style="cursor:pointer;">
       ⬆️ بازگردانی فایل پشتیبان
       <input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
@@ -641,7 +641,6 @@
       .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   }
 
-  /* جداکننده سه‌رقمی با نقطه مثل 6.000.000 */
   function fmtDot(num) {
     const n = Number(num || 0);
     const sign = n < 0 ? '-' : '';
@@ -649,7 +648,6 @@
     return sign + absStr.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  /* فرمت خودکار هنگام تایپ در کادر قیمت */
   function formatPriceInput(input) {
     const raw = toEnDigits(input.value).replace(/\D/g, '');
     if (!raw) {
@@ -861,7 +859,7 @@
     }
   }
 
-  /* Real Mobile PDF Export (Capacitor + html2pdf) */
+  /* ساخت PDF غیرخالی و ذخیره مستقیم در پوشه Documents گوشی */
   async function exportPDF(section) {
     const titles = {
       buy: 'گزارش خرید قطعات و لوازم',
@@ -883,82 +881,104 @@
 
     const btn = document.getElementById('btn-pdf-' + section);
     const oldText = btn ? btn.innerText : '';
-    if (btn) btn.innerText = '⏳ در حال ساخت...';
+    if (btn) btn.innerText = '⏳ در حال ذخیره...';
 
+    let mountHost = null;
     try {
       let totalSum = 0;
       const rows = filtered.map((r, idx) => {
         totalSum += r.total;
         return `
           <tr>
-            <td style="border:1px solid #cbd5e1;padding:6px;">${idx + 1}</td>
-            <td style="border:1px solid #cbd5e1;padding:6px;">${r.date}</td>
-            ${section === 'all' ? `<td style="border:1px solid #cbd5e1;padding:6px;">${typeNames[r.type]}</td>` : ''}
-            <td style="border:1px solid #cbd5e1;padding:6px;">${r.name}</td>
-            <td style="border:1px solid #cbd5e1;padding:6px;">${r.qty}</td>
-            <td style="border:1px solid #cbd5e1;padding:6px;direction:ltr;">${fmtDot(r.price)}</td>
-            <td style="border:1px solid #cbd5e1;padding:6px;direction:ltr;font-weight:bold;">${fmtDot(r.total)}</td>
-            <td style="border:1px solid #cbd5e1;padding:6px;">${r.note || '-'}</td>
+            <td style="border:1px solid #94a3b8;padding:6px;text-align:center;">${idx + 1}</td>
+            <td style="border:1px solid #94a3b8;padding:6px;text-align:center;">${r.date}</td>
+            ${section === 'all' ? `<td style="border:1px solid #94a3b8;padding:6px;text-align:center;">${typeNames[r.type]}</td>` : ''}
+            <td style="border:1px solid #94a3b8;padding:6px;">${r.name}</td>
+            <td style="border:1px solid #94a3b8;padding:6px;text-align:center;">${r.qty}</td>
+            <td style="border:1px solid #94a3b8;padding:6px;direction:ltr;text-align:left;">${fmtDot(r.price)}</td>
+            <td style="border:1px solid #94a3b8;padding:6px;direction:ltr;text-align:left;font-weight:bold;">${fmtDot(r.total)}</td>
+            <td style="border:1px solid #94a3b8;padding:6px;">${r.note || '-'}</td>
           </tr>`;
       }).join('');
 
+      /* قرار دادن موقت داخل صفحه (زیر لایه برنامه) تا html2canvas آن را رندر کند و خالی نماند */
+      mountHost = document.createElement('div');
+      mountHost.style.cssText = 'position:fixed;left:0;top:0;width:760px;background:#ffffff;z-index:-9999;opacity:1;pointer-events:none;';
+
       const wrapper = document.createElement('div');
       wrapper.dir = 'rtl';
-      wrapper.style.cssText = 'padding:20px;font-family:Tahoma,sans-serif;color:#0f172a;background:#fff;width:750px;';
+      wrapper.style.cssText = 'padding:22px;font-family:Tahoma,sans-serif;color:#0f172a;background:#ffffff;width:760px;';
       wrapper.innerHTML = `
         <div style="border-bottom:2px solid #0369a1;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
           <div>
             <h2 style="margin:0 0 4px 0;color:#0369a1;font-size:18px;">تاسیسات و تعمیرات بهار</h2>
-            <p style="margin:0;font-size:12px;color:#475569;">${titles[section]} — دوره: ${formatMonthLabel(filterKey)}</p>
+            <p style="margin:0;font-size:12px;color:#334155;">${titles[section]} — دوره: ${formatMonthLabel(filterKey)}</p>
           </div>
-          <div style="font-size:12px;">تاریخ صدور: ${getTodayShamsi()}</div>
+          <div style="font-size:12px;color:#0f172a;">تاریخ صدور: ${getTodayShamsi()}</div>
         </div>
-        <table style="width:100%;border-collapse:collapse;font-size:11px;text-align:right;">
+        <table style="width:100%;border-collapse:collapse;font-size:11px;text-align:right;color:#0f172a;">
           <thead>
-            <tr style="background:#f1f5f9;">
-              <th style="border:1px solid #cbd5e1;padding:7px;">ردیف</th>
-              <th style="border:1px solid #cbd5e1;padding:7px;">تاریخ</th>
-              ${section === 'all' ? '<th style="border:1px solid #cbd5e1;padding:7px;">بخش</th>' : ''}
-              <th style="border:1px solid #cbd5e1;padding:7px;">شرح کالا / خدمات</th>
-              <th style="border:1px solid #cbd5e1;padding:7px;">تعداد</th>
-              <th style="border:1px solid #cbd5e1;padding:7px;">فی (تومان)</th>
-              <th style="border:1px solid #cbd5e1;padding:7px;">جمع کل (تومان)</th>
-              <th style="border:1px solid #cbd5e1;padding:7px;">توضیحات</th>
+            <tr style="background:#e2e8f0;">
+              <th style="border:1px solid #94a3b8;padding:7px;text-align:center;">ردیف</th>
+              <th style="border:1px solid #94a3b8;padding:7px;text-align:center;">تاریخ</th>
+              ${section === 'all' ? '<th style="border:1px solid #94a3b8;padding:7px;text-align:center;">بخش</th>' : ''}
+              <th style="border:1px solid #94a3b8;padding:7px;">شرح کالا / خدمات</th>
+              <th style="border:1px solid #94a3b8;padding:7px;text-align:center;">تعداد</th>
+              <th style="border:1px solid #94a3b8;padding:7px;text-align:left;">فی (تومان)</th>
+              <th style="border:1px solid #94a3b8;padding:7px;text-align:left;">جمع کل (تومان)</th>
+              <th style="border:1px solid #94a3b8;padding:7px;">توضیحات</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
         </table>
-        <div style="margin-top:14px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;font-weight:bold;font-size:12px;display:flex;justify-content:space-between;">
+        <div style="margin-top:14px;padding:10px;background:#f1f5f9;border:1px solid #94a3b8;font-weight:bold;font-size:12px;display:flex;justify-content:space-between;color:#0f172a;">
           <span>تعداد کل ردیف‌ها: ${filtered.length}</span>
           <span>جمع کل مبلغ: ${fmtDot(totalSum)} تومان</span>
         </div>
       `;
 
-      const fileName = `Bahar-${section}-${Date.now()}.pdf`;
+      mountHost.appendChild(wrapper);
+      document.body.appendChild(mountHost);
+
+      await new Promise(r => setTimeout(r, 150));
+
+      const safeDate = getTodayShamsi().replace(/\//g, '-');
+      const fileName = `Bahar-${section}-${safeDate}-${Math.floor(Date.now() / 1000)}.pdf`;
       const opt = {
         margin: 8,
         filename: fileName,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
+        html2canvas: { scale: 2, backgroundColor: '#ffffff', scrollY: 0, windowWidth: 760 },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       if (window.html2pdf) {
         const pdfBase64 = await html2pdf().set(opt).from(wrapper).outputPdf('datauristring');
         const cap = window.Capacitor;
-        if (cap && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+        if (cap && cap.Plugins && cap.Plugins.Filesystem) {
           const base64Data = pdfBase64.split(',')[1];
-          const saved = await cap.Plugins.Filesystem.writeFile({
-            path: fileName,
-            data: base64Data,
-            directory: 'CACHE'
-          });
-          await cap.Plugins.Share.share({
-            title: titles[section],
-            text: `گزارش مالی تاسیسات و تعمیرات بهار (${formatMonthLabel(filterKey)})`,
-            url: saved.uri,
-            dialogTitle: 'ذخیره یا ارسال فایل PDF'
-          });
+          try {
+            await cap.Plugins.Filesystem.writeFile({
+              path: `Bahar-Tasisat/${fileName}`,
+              data: base64Data,
+              directory: 'DOCUMENTS',
+              recursive: true
+            });
+            alert(`✅ فایل PDF با موفقیت در حافظه گوشی ذخیره شد:\nپوشه Documents / Bahar-Tasisat\nنام فایل: ${fileName}`);
+          } catch (saveErr) {
+            const savedCache = await cap.Plugins.Filesystem.writeFile({
+              path: fileName,
+              data: base64Data,
+              directory: 'CACHE'
+            });
+            if (cap.Plugins.Share) {
+              await cap.Plugins.Share.share({
+                title: titles[section],
+                url: savedCache.uri,
+                dialogTitle: 'ذخیره فایل PDF'
+              });
+            }
+          }
         } else {
           await html2pdf().set(opt).from(wrapper).save();
         }
@@ -968,6 +988,9 @@
     } catch (err) {
       alert('خطا در ساخت فایل PDF: ' + (err.message || err));
     } finally {
+      if (mountHost && mountHost.parentNode) {
+        mountHost.parentNode.removeChild(mountHost);
+      }
       if (btn) btn.innerText = oldText;
     }
   }
@@ -980,19 +1003,16 @@
     const fileName = `bahar-backup-${getTodayShamsi().replace(/\//g, '-')}.json`;
     const jsonStr = JSON.stringify(records, null, 2);
     const cap = window.Capacitor;
-    if (cap && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+    if (cap && cap.Plugins && cap.Plugins.Filesystem) {
       try {
-        const saved = await cap.Plugins.Filesystem.writeFile({
-          path: fileName,
+        await cap.Plugins.Filesystem.writeFile({
+          path: `Bahar-Tasisat/${fileName}`,
           data: jsonStr,
-          directory: 'CACHE',
-          encoding: 'utf8'
+          directory: 'DOCUMENTS',
+          encoding: 'utf8',
+          recursive: true
         });
-        await cap.Plugins.Share.share({
-          title: 'فایل پشتیبان تاسیسات بهار',
-          url: saved.uri,
-          dialogTitle: 'ذخیره یا ارسال فایل پشتیبان'
-        });
+        alert(`✅ فایل پشتیبان در حافظه گوشی ذخیره شد:\nپوشه Documents / Bahar-Tasisat\nنام فایل: ${fileName}`);
         return;
       } catch (e) {}
     }
