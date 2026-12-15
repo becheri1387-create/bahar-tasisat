@@ -9,6 +9,7 @@
     --primary: #0284c7;
     --primary-dark: #0369a1;
     --accent: #10b981;
+    --repair: #f59e0b;
     --danger: #ef4444;
     --bg: #f1f5f9;
     --card: #ffffff;
@@ -16,81 +17,413 @@
     --muted: #64748b;
     --border: #e2e8f0;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Tahoma, 'Vazirmatn', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 85px;
+    line-height: 1.5;
+  }
+
   /* Header */
   .header {
     background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
     color: #fff;
-    padding: 22px 18px 26px;
-    border-bottom-left-radius: 26px;
-    border-bottom-right-radius: 26px;
-    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    padding: 20px 16px 22px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
   }
-  .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .app-title { font-size: 19px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
-  .date-badge { background: rgba(255,255,255,0.15); padding: 5px 10px; border-radius: 20px; font-size: 11px; }
-  
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .app-title {
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .backup-top-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
   /* Stats Grid */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-  .stat-box { background: rgba(255,255,255,0.12); backdrop-filter: blur(6px); padding: 10px 8px; border-radius: 14px; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
-  .stat-label { font-size: 10px; color: #bae6fd; margin-bottom: 4px; }
-  .stat-val { font-size: 13px; font-weight: bold; color: #fff; }
-  .stat-val.profit { color: #6ee7b7; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.12);
+    padding: 10px 6px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .stat-label {
+    font-size: 10px;
+    color: #bae6fd;
+    margin-bottom: 4px;
+  }
+  .stat-val {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+  }
+  .stat-val.profit {
+    color: #6ee7b7;
+  }
+
+  /* Global Date Bar */
+  .global-date-bar {
+    max-width: 600px;
+    margin: 12px auto 0;
+    padding: 0 14px;
+  }
+  .date-bar-inner {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .date-bar-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    white-space: nowrap;
+  }
+  .date-bar-input {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text);
+    text-align: center;
+    width: 135px;
+    outline: none;
+  }
+  .date-bar-input:focus {
+    border-color: var(--primary);
+    background: #fff;
+  }
 
   /* Container & Cards */
-  .container { padding: 16px; max-width: 600px; margin: 0 auto; }
-  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.05); border: 1px solid var(--border); }
-  .card-title { font-size: 15px; font-weight: bold; color: var(--primary-dark); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .container {
+    padding: 12px 14px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
 
   /* Forms */
-  .form-group { margin-bottom: 10px; }
-  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: bold; }
-  input, select {
-    width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 12px;
-    font-size: 14px; background: #f8fafc; color: var(--text); outline: none; transition: 0.2s;
+  .form-group {
+    margin-bottom: 10px;
   }
-  input:focus { border-color: var(--primary); background: #fff; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+  input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    background: #f8fafc;
+    color: var(--text);
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--primary);
+    background: #fff;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
 
   /* Buttons */
   .btn {
-    width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
   .btn:active { transform: scale(0.98); }
-  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(2,132,199,0.25); }
-  .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.25); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-repair { background: var(--repair); color: #fff; }
   .btn-outline { background: #e0f2fe; color: var(--primary-dark); }
-  .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+  .btn-sm { padding: 6px 10px; font-size: 11px; width: auto; border-radius: 8px; }
 
-  /* List Items */
-  .item {
-    display: flex; justify-content: space-between; align-items: center; padding: 12px;
-    background: #f8fafc; border-radius: 12px; margin-bottom: 8px; border-right: 4px solid var(--primary);
+  /* Filter & List */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
   }
-  .item.sale { border-right-color: var(--accent); }
-  .item-info h4 { font-size: 14px; margin-bottom: 3px; }
+  .filter-bar select {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border-right: 4px solid var(--primary);
+  }
+  .item.sell { border-right-color: var(--accent); }
+  .item.repair { border-right-color: var(--repair); }
+  .item-info h4 { font-size: 13px; margin-bottom: 3px; }
   .item-info p { font-size: 11px; color: var(--muted); }
   .item-price { text-align: left; }
-  .item-price span { display: block; font-weight: bold; font-size: 13px; color: var(--text); }
-  .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; margin-top: 4px; cursor: pointer; }
+  .item-price span { display: block; font-weight: bold; font-size: 12px; color: var(--text); }
+  .del-btn {
+    background: #fee2e2;
+    color: var(--danger);
+    border: none;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    margin-top: 4px;
+    cursor: pointer;
+  }
+  .section-total {
+    background: #f1f5f9;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  /* Dark Calculator Only */
+  .calc-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    border: 1px solid #334155;
+    margin-bottom: 14px;
+  }
+  .calc-card-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .calc-screen {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    text-align: left;
+    direction: ltr;
+  }
+  .calc-expr {
+    font-size: 13px;
+    color: #94a3b8;
+    min-height: 18px;
+    word-break: break-all;
+  }
+  .calc-val {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 4px;
+    word-break: break-all;
+  }
+  .calc-fa {
+    font-size: 11px;
+    color: #34d399;
+    margin-top: 4px;
+    direction: rtl;
+    text-align: right;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    direction: ltr;
+  }
+  .c-btn {
+    padding: 14px 0;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .c-btn:active { background: #334155; }
+  .c-btn.op { background: #0369a1; color: #e0f2fe; border-color: #0284c7; }
+  .c-btn.clr { background: #7f1d1d; color: #fecaca; border-color: #991b1b; }
+  .c-btn.eq { background: #059669; color: #ffffff; border-color: #10b981; grid-column: span 2; }
 
   /* Bottom Nav */
   .nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 4px; box-shadow: 0 -4px 15px rgba(0,0,0,0.05); z-index: 50;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 7px 2px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.06);
+    z-index: 50;
   }
   .nav-btn {
-    background: none; border: none; color: var(--muted); font-size: 12px; font-weight: bold;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 2px;
+    cursor: pointer;
   }
   .nav-btn.active { color: var(--primary); }
-  .nav-icon { font-size: 18px; }
+  .nav-icon { font-size: 17px; }
+
   .section { display: none; }
   .section.active { display: block; }
-  .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0; }
+  .empty { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 0; }
+
+  /* Modal Backup */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.6);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Print PDF Styles */
+  #printArea { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea {
+      display: block !important;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      padding: 20px;
+      background: #fff;
+      color: #000;
+    }
+    .p-header {
+      border-bottom: 2px solid #0369a1;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .p-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .p-table th, .p-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: right;
+    }
+    .p-table th { background: #f1f5f9; }
+    .p-footer {
+      margin-top: 16px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+  }
 </style>
 </head>
 <body>
@@ -98,26 +431,34 @@
 <div class="header">
   <div class="header-top">
     <div class="app-title">🔧 تاسیسات و تعمیرات بهار</div>
-    <div class="date-badge" id="todayDate">امروز</div>
+    <button class="backup-top-btn" onclick="openBackup()">💾 پشتیبان‌گیری</button>
   </div>
   <div class="stats">
     <div class="stat-box">
       <div class="stat-label">کل خریدها</div>
-      <div class="stat-val" id="totalBuy">۰ تومان</div>
+      <div class="stat-val" id="statBuy">۰ تومان</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">فروش و خدمات</div>
-      <div class="stat-val" id="totalSell">۰ تومان</div>
+      <div class="stat-label">فروش و تعمیرات</div>
+      <div class="stat-val" id="statIncome">۰ تومان</div>
     </div>
     <div class="stat-box">
       <div class="stat-label">سود خالص</div>
-      <div class="stat-val profit" id="totalProfit">۰ تومان</div>
+      <div class="stat-val profit" id="statProfit">۰ تومان</div>
     </div>
   </div>
 </div>
 
+<!-- تاریخ کلی بالای صفحه -->
+<div class="global-date-bar">
+  <div class="date-bar-inner">
+    <span class="date-bar-label">📅 تاریخ ثبت کلی:</span>
+    <input type="text" id="globalDate" class="date-bar-input" placeholder="1405/09/24">
+  </div>
+</div>
+
 <div class="container">
-  <!-- بخش خرید -->
+  <!-- 1. بخش خرید -->
   <div id="tab-buy" class="section active">
     <div class="card">
       <div class="card-title"><span>🛒 ثبت خرید جدید (قطعات و لوازم)</span></div>
@@ -137,7 +478,7 @@
       </div>
       <div class="form-group">
         <label>فروشنده یا توضیحات (اختیاری)</label>
-        <input type="text" id="buyNote" placeholder="نام فروشگاه یا فاکتور">
+        <input type="text" id="buyNote" placeholder="نام فروشگاه یا شماره فاکتور">
       </div>
       <button class="btn btn-primary" onclick="addRecord('buy')">+ ثبت خرید</button>
     </div>
@@ -145,19 +486,26 @@
     <div class="card">
       <div class="card-title">
         <span>📋 لیست خریدهای ثبت‌شده</span>
-        <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ چاپ / PDF</button>
+        <button class="btn btn-outline btn-sm" onclick="exportPDF('buy')">📄 خروجی PDF</button>
       </div>
-      <div id="buyList"><div class="empty">هنوز خریدی ثبت نشده است.</div></div>
+      <div class="filter-bar">
+        <select id="filter-buy" onchange="render()"></select>
+      </div>
+      <div class="section-total">
+        <span>جمع این دوره:</span>
+        <span id="sum-buy">۰ تومان</span>
+      </div>
+      <div id="list-buy"></div>
     </div>
   </div>
 
-  <!-- بخش فروش و تعمیرات -->
+  <!-- 2. بخش فروش -->
   <div id="tab-sell" class="section">
     <div class="card">
-      <div class="card-title"><span>🛠️ ثبت فروش یا اجرت تعمیرات</span></div>
+      <div class="card-title"><span>💰 ثبت فروش کالا و قطعات</span></div>
       <div class="form-group">
-        <label>شرح خدمات یا کالای فروخته‌شده</label>
-        <input type="text" id="sellName" placeholder="مثلاً: نصب پکیج، تعویض شیرآلات...">
+        <label>نام کالای فروخته‌شده</label>
+        <input type="text" id="sellName" placeholder="مثلاً: پکیج بوتان، شیر اهرمی...">
       </div>
       <div class="row-2">
         <div class="form-group">
@@ -165,71 +513,249 @@
           <input type="number" id="sellQty" value="1" min="1">
         </div>
         <div class="form-group">
-          <label>مبلغ دریافتی واحد (تومان)</label>
-          <input type="number" id="sellPrice" placeholder="500000">
+          <label>قیمت فروش واحد (تومان)</label>
+          <input type="number" id="sellPrice" placeholder="450000">
         </div>
       </div>
       <div class="form-group">
-        <label>نام مشتری / آدرس (اختیاری)</label>
+        <label>نام خریدار / توضیحات (اختیاری)</label>
         <input type="text" id="sellNote" placeholder="نام مشتری یا شماره تماس">
       </div>
-      <button class="btn btn-accent" onclick="addRecord('sell')">+ ثبت درآمد / فروش</button>
+      <button class="btn btn-accent" onclick="addRecord('sell')">+ ثبت فروش</button>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>💰 لیست فروش و خدمات</span>
-        <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ چاپ / PDF</button>
+        <span>📋 لیست فروش‌های ثبت‌شده</span>
+        <button class="btn btn-outline btn-sm" onclick="exportPDF('sell')">📄 خروجی PDF</button>
       </div>
-      <div id="sellList"><div class="empty">هنوز موردی ثبت نشده است.</div></div>
+      <div class="filter-bar">
+        <select id="filter-sell" onchange="render()"></select>
+      </div>
+      <div class="section-total">
+        <span>جمع فروش این دوره:</span>
+        <span id="sum-sell">۰ تومان</span>
+      </div>
+      <div id="list-sell"></div>
     </div>
   </div>
 
-  <!-- بخش پشتیبان‌گیری -->
-  <div id="tab-backup" class="section">
+  <!-- 3. بخش تعمیرات -->
+  <div id="tab-repair" class="section">
     <div class="card">
-      <div class="card-title"><span>💾 مدیریت اطلاعات و پشتیبان‌گیری</span></div>
-      <p style="font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:14px;">
-        تمام حساب‌ها به صورت خودکار داخل حافظه گوشی ذخیره می‌شوند. برای اطمینان می‌توانید فایل پشتیبان تهیه کنید.
-      </p>
-      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="exportData()">⬇️ دانلود فایل پشتیبان (JSON)</button>
-      <label class="btn btn-outline" style="cursor:pointer;">
-        ⬆️ بازگردانی فایل پشتیبان
-        <input type="file" accept=".json" style="display:none" onchange="importData(event)">
-      </label>
+      <div class="card-title"><span>🛠️ ثبت اجرت و خدمات تعمیرات</span></div>
+      <div class="form-group">
+        <label>شرح خدمات / تعمیر انجام‌شده</label>
+        <input type="text" id="repairName" placeholder="مثلاً: سرویس پکیج، رفع نشتی لوله...">
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>تعداد واحد</label>
+          <input type="number" id="repairQty" value="1" min="1">
+        </div>
+        <div class="form-group">
+          <label>مبلغ اجرت (تومان)</label>
+          <input type="number" id="repairPrice" placeholder="600000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>نام مشتری / آدرس (اختیاری)</label>
+        <input type="text" id="repairNote" placeholder="نام مشتری یا آدرس">
+      </div>
+      <button class="btn btn-repair" onclick="addRecord('repair')">+ ثبت تعمیرات</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📋 لیست تعمیرات ثبت‌شده</span>
+        <button class="btn btn-outline btn-sm" onclick="exportPDF('repair')">📄 خروجی PDF</button>
+      </div>
+      <div class="filter-bar">
+        <select id="filter-repair" onchange="render()"></select>
+      </div>
+      <div class="section-total">
+        <span>جمع تعمیرات این دوره:</span>
+        <span id="sum-repair">۰ تومان</span>
+      </div>
+      <div id="list-repair"></div>
+    </div>
+  </div>
+
+  <!-- 4. بخش ماشین حساب کلی (تیره با نوشته روشن) -->
+  <div id="tab-calc" class="section">
+    <div class="calc-card">
+      <div class="calc-card-title">
+        <span>🧮 ماشین حساب مهندسی و مالی</span>
+        <span style="font-size:11px; color:#94a3b8;">تومان</span>
+      </div>
+      <div class="calc-screen">
+        <div class="calc-expr" id="calcExpr">0</div>
+        <div class="calc-val" id="calcVal">0</div>
+        <div class="calc-fa" id="calcFa">صفر تومان</div>
+      </div>
+      <div class="calc-grid">
+        <button class="c-btn clr" onclick="calcClear()">C</button>
+        <button class="c-btn op" onclick="calcBack()">⌫</button>
+        <button class="c-btn op" onclick="calcAppend('%')">%</button>
+        <button class="c-btn op" onclick="calcAppend('/')">÷</button>
+
+        <button class="c-btn" onclick="calcAppend('7')">7</button>
+        <button class="c-btn" onclick="calcAppend('8')">8</button>
+        <button class="c-btn" onclick="calcAppend('9')">9</button>
+        <button class="c-btn op" onclick="calcAppend('*')">×</button>
+
+        <button class="c-btn" onclick="calcAppend('4')">4</button>
+        <button class="c-btn" onclick="calcAppend('5')">5</button>
+        <button class="c-btn" onclick="calcAppend('6')">6</button>
+        <button class="c-btn op" onclick="calcAppend('-')">−</button>
+
+        <button class="c-btn" onclick="calcAppend('1')">1</button>
+        <button class="c-btn" onclick="calcAppend('2')">2</button>
+        <button class="c-btn" onclick="calcAppend('3')">3</button>
+        <button class="c-btn op" onclick="calcAppend('+')">+</button>
+
+        <button class="c-btn" onclick="calcAppend('0')">0</button>
+        <button class="c-btn" onclick="calcAppend('000')">000</button>
+        <button class="c-btn eq" onclick="calcEval()">=</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📊 تراز مالی و گزارش کلی ماهانه</span>
+        <button class="btn btn-outline btn-sm" onclick="exportPDF('all')">📄 PDF تراز کلی</button>
+      </div>
+      <div class="filter-bar">
+        <select id="filter-all" onchange="renderSummary()"></select>
+      </div>
+      <div class="section-total"><span>🛒 جمع خریدهای دوره:</span><span id="ov-buy">۰ تومان</span></div>
+      <div class="section-total"><span>💰 جمع فروش‌های دوره:</span><span id="ov-sell">۰ تومان</span></div>
+      <div class="section-total"><span>🛠️ جمع تعمیرات دوره:</span><span id="ov-repair">۰ تومان</span></div>
+      <div class="section-total" style="background:#dcfce7; color:#065f46;">
+        <span>📈 سود خالص دوره:</span><span id="ov-profit">۰ تومان</span>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- منوی پایین -->
 <div class="nav">
-  <button class="nav-btn active" onclick="switchTab('buy', this)"><span class="nav-icon">🛒</span>خرید قطعات</button>
-  <button class="nav-btn" onclick="switchTab('sell', this)"><span class="nav-icon">🛠️</span>فروش و تعمیرات</button>
-  <button class="nav-btn" onclick="switchTab('backup', this)"><span class="nav-icon">💾</span>پشتیبان‌گیری</button>
+  <button class="nav-btn active" onclick="switchTab('buy', this)"><span class="nav-icon">🛒</span>خرید</button>
+  <button class="nav-btn" onclick="switchTab('sell', this)"><span class="nav-icon">💰</span>فروش</button>
+  <button class="nav-btn" onclick="switchTab('repair', this)"><span class="nav-icon">🛠️</span>تعمیرات</button>
+  <button class="nav-btn" onclick="switchTab('calc', this)"><span class="nav-icon">🧮</span>ماشین حساب</button>
 </div>
+
+<!-- مودال پشتیبان‌گیری -->
+<div class="modal" id="backupModal" onclick="if(event.target===this) closeBackup()">
+  <div class="modal-box">
+    <div class="card-title">
+      <span>💾 پشتیبان‌گیری و بازیابی اطلاعات</span>
+      <button style="border:none;background:none;font-size:18px;cursor:pointer;" onclick="closeBackup()">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">
+      اطلاعات به صورت خودکار در حافظه گوشی ذخیره می‌شوند. برای انتقال یا اطمینان فایل پشتیبان بگیرید.
+    </p>
+    <button class="btn btn-primary" style="margin-bottom:10px;" onclick="exportJSON()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+    <label class="btn btn-outline" style="cursor:pointer;">
+      ⬆️ بازگردانی فایل پشتیبان
+      <input type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+    </label>
+  </div>
+</div>
+
+<!-- ناحیه مخفی چاپ PDF -->
+<div id="printArea"></div>
 
 <script>
-  let records = JSON.parse(localStorage.getItem('bahar_records') || '[]');
-  document.getElementById('todayDate').innerText = new Date().toLocaleDateString('fa-IR');
+  const PERSIAN_MONTHS = [
+    '', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+    'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+  ];
 
-  function toFa(num) {
-    return Number(num).toLocaleString('fa-IR');
+  let records = JSON.parse(localStorage.getItem('bahar_tasisat_v3') || '[]');
+  let calcStr = '';
+
+  function toEnDigits(str) {
+    return String(str)
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   }
 
-  function switchTab(tab, el) {
+  function toFa(num) {
+    return Number(num || 0).toLocaleString('fa-IR');
+  }
+
+  function getTodayShamsi() {
+    try {
+      const parts = new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === 'year').value;
+      const m = parts.find(p => p.type === 'month').value;
+      const d = parts.find(p => p.type === 'day').value;
+      return `${y}/${m}/${d}`;
+    } catch (e) {
+      return '1405/09/24';
+    }
+  }
+
+  function getMonthKey(dateStr) {
+    const clean = toEnDigits(dateStr).trim();
+    const parts = clean.split('/');
+    if (parts.length >= 2) {
+      const y = parts[0];
+      const m = parts[1].padStart(2, '0');
+      return `${y}/${m}`;
+    }
+    return getTodayShamsi().slice(0, 7);
+  }
+
+  function formatMonthLabel(key) {
+    if (key === 'ALL') return 'همه ماه‌ها (گزارش کامل)';
+    const [y, m] = key.split('/');
+    const mName = PERSIAN_MONTHS[parseInt(m, 10)] || m;
+    return `${mName} ${toFa(y).replace(/٬/g, '')}`;
+  }
+
+  document.getElementById('globalDate').value = getTodayShamsi();
+
+  function populateFilters() {
+    const currentMonth = getMonthKey(getTodayShamsi());
+    const keys = new Set(['ALL', currentMonth]);
+    records.forEach(r => keys.add(getMonthKey(r.date)));
+
+    const sorted = Array.from(keys).sort((a, b) => {
+      if (a === 'ALL') return -1;
+      if (b === 'ALL') return 1;
+      return b.localeCompare(a);
+    });
+
+    ['buy', 'sell', 'repair', 'all'].forEach(id => {
+      const sel = document.getElementById('filter-' + id);
+      const prev = sel.value || currentMonth;
+      sel.innerHTML = sorted.map(k => `<option value="${k}">${formatMonthLabel(k)}</option>`).join('');
+      sel.value = sorted.includes(prev) ? prev : currentMonth;
+    });
+  }
+
+  function switchTab(tab, btn) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
-    el.classList.add('active');
+    btn.classList.add('active');
+    if (tab === 'calc') renderSummary();
   }
 
   function addRecord(type) {
     const name = document.getElementById(type + 'Name').value.trim();
-    const qty = Number(document.getElementById(type + 'Qty').value) || 1;
-    const price = Number(document.getElementById(type + 'Price').value) || 0;
+    const qty = Number(toEnDigits(document.getElementById(type + 'Qty').value)) || 1;
+    const price = Number(toEnDigits(document.getElementById(type + 'Price').value)) || 0;
     const note = document.getElementById(type + 'Note').value.trim();
+    const date = toEnDigits(document.getElementById('globalDate').value).trim() || getTodayShamsi();
 
     if (!name || price <= 0) {
-      alert('لطفاً نام کالا/خدمات و مبلغ را وارد کنید.');
+      alert('لطفاً عنوان و مبلغ را وارد کنید.');
       return;
     }
 
@@ -241,60 +767,203 @@
       price,
       total: qty * price,
       note,
-      date: new Date().toLocaleDateString('fa-IR')
+      date
     });
 
-    localStorage.setItem('bahar_records', JSON.stringify(records));
+    localStorage.setItem('bahar_tasisat_v3', JSON.stringify(records));
     document.getElementById(type + 'Name').value = '';
     document.getElementById(type + 'Price').value = '';
     document.getElementById(type + 'Note').value = '';
     document.getElementById(type + 'Qty').value = '1';
+
+    populateFilters();
     render();
   }
 
   function delRecord(id) {
     if (!confirm('این مورد حذف شود؟')) return;
     records = records.filter(r => r.id !== id);
-    localStorage.setItem('bahar_records', JSON.stringify(records));
+    localStorage.setItem('bahar_tasisat_v3', JSON.stringify(records));
+    populateFilters();
     render();
   }
 
   function render() {
-    let buySum = 0, sellSum = 0;
-    const buyHtml = [], sellHtml = [];
-
+    let allBuy = 0, allIncome = 0;
     records.forEach(r => {
-      const card = `
-        <div class="item ${r.type === 'sell' ? 'sale' : ''}">
-          <div class="item-info">
-            <h4>${r.name} (${toFa(r.qty)} عدد)</h4>
-            <p>${r.date} ${r.note ? '• ' + r.note : ''}</p>
-          </div>
-          <div class="item-price">
-            <span>${toFa(r.total)} تومان</span>
-            <button class="del-btn" onclick="delRecord(${r.id})">حذف</button>
-          </div>
-        </div>`;
-      if (r.type === 'buy') { buySum += r.total; buyHtml.push(card); }
-      else { sellSum += r.total; sellHtml.push(card); }
+      if (r.type === 'buy') allBuy += r.total;
+      else allIncome += r.total;
+    });
+    document.getElementById('statBuy').innerText = toFa(allBuy) + ' تومان';
+    document.getElementById('statIncome').innerText = toFa(allIncome) + ' تومان';
+    document.getElementById('statProfit').innerText = toFa(allIncome - allBuy) + ' تومان';
+
+    ['buy', 'sell', 'repair'].forEach(type => {
+      const filterVal = document.getElementById('filter-' + type).value || 'ALL';
+      const filtered = records.filter(r => r.type === type && (filterVal === 'ALL' || getMonthKey(r.date) === filterVal));
+      let sum = 0;
+      const html = filtered.map(r => {
+        sum += r.total;
+        return `
+          <div class="item ${type}">
+            <div class="item-info">
+              <h4>${r.name} (${toFa(r.qty)} عدد)</h4>
+              <p>📅 ${r.date} ${r.note ? '• ' + r.note : ''}</p>
+            </div>
+            <div class="item-price">
+              <span>${toFa(r.total)} تومان</span>
+              <button class="del-btn" onclick="delRecord(${r.id})">حذف</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('sum-' + type).innerText = toFa(sum) + ' تومان';
+      document.getElementById('list-' + type).innerHTML = html || '<div class="empty">موردی در این دوره ثبت نشده است.</div>';
     });
 
-    document.getElementById('totalBuy').innerText = toFa(buySum) + ' تومان';
-    document.getElementById('totalSell').innerText = toFa(sellSum) + ' تومان';
-    document.getElementById('totalProfit').innerText = toFa(sellSum - buySum) + ' تومان';
-    document.getElementById('buyList').innerHTML = buyHtml.length ? buyHtml.join('') : '<div class="empty">هنوز خریدی ثبت نشده است.</div>';
-    document.getElementById('sellList').innerHTML = sellHtml.length ? sellHtml.join('') : '<div class="empty">هنوز موردی ثبت نشده است.</div>';
+    renderSummary();
   }
 
-  function exportData() {
+  function renderSummary() {
+    const f = document.getElementById('filter-all').value || 'ALL';
+    let b = 0, s = 0, rep = 0;
+    records.forEach(r => {
+      if (f === 'ALL' || getMonthKey(r.date) === f) {
+        if (r.type === 'buy') b += r.total;
+        if (r.type === 'sell') s += r.total;
+        if (r.type === 'repair') rep += r.total;
+      }
+    });
+    document.getElementById('ov-buy').innerText = toFa(b) + ' تومان';
+    document.getElementById('ov-sell').innerText = toFa(s) + ' تومان';
+    document.getElementById('ov-repair').innerText = toFa(rep) + ' تومان';
+    document.getElementById('ov-profit').innerText = toFa((s + rep) - b) + ' تومان';
+  }
+
+  /* Calculator Functions */
+  function calcAppend(ch) {
+    calcStr += ch;
+    document.getElementById('calcExpr').innerText = calcStr;
+    try {
+      const res = Function('"use strict";return (' + calcStr + ')')();
+      if (!isNaN(res) && isFinite(res)) {
+        document.getElementById('calcVal').innerText = toFa(res);
+        document.getElementById('calcFa').innerText = toFa(Math.round(res)) + ' تومان';
+      }
+    } catch (e) {}
+  }
+
+  function calcBack() {
+    calcStr = calcStr.slice(0, -1);
+    document.getElementById('calcExpr').innerText = calcStr || '0';
+    if (!calcStr) {
+      document.getElementById('calcVal').innerText = '0';
+      document.getElementById('calcFa').innerText = 'صفر تومان';
+    }
+  }
+
+  function calcClear() {
+    calcStr = '';
+    document.getElementById('calcExpr').innerText = '0';
+    document.getElementById('calcVal').innerText = '0';
+    document.getElementById('calcFa').innerText = 'صفر تومان';
+  }
+
+  function calcEval() {
+    try {
+      const res = Function('"use strict";return (' + calcStr + ')')();
+      if (!isNaN(res) && isFinite(res)) {
+        calcStr = String(res);
+        document.getElementById('calcExpr').innerText = calcStr;
+        document.getElementById('calcVal').innerText = toFa(res);
+        document.getElementById('calcFa').innerText = toFa(Math.round(res)) + ' تومان';
+      }
+    } catch (e) {
+      alert('عبارت محاسباتی نامعتبر است');
+    }
+  }
+
+  /* PDF Export */
+  function exportPDF(section) {
+    const titles = {
+      buy: 'گزارش خرید قطعات و لوازم',
+      sell: 'گزارش فروش کالا و تجهیزات',
+      repair: 'گزارش خدمات و اجرت تعمیرات',
+      all: 'گزارش جامع عملکرد مالی (خرید، فروش و تعمیرات)'
+    };
+    const typeNames = { buy: 'خرید', sell: 'فروش', repair: 'تعمیرات' };
+    const filterKey = document.getElementById('filter-' + section).value || 'ALL';
+    const filtered = records.filter(r =>
+      (section === 'all' || r.type === section) &&
+      (filterKey === 'ALL' || getMonthKey(r.date) === filterKey)
+    );
+
+    if (!filtered.length) {
+      alert('در این بازه زمانی موردی برای خروجی PDF وجود ندارد.');
+      return;
+    }
+
+    let totalSum = 0;
+    const rows = filtered.map((r, idx) => {
+      totalSum += r.total;
+      return `
+        <tr>
+          <td>${toFa(idx + 1)}</td>
+          <td>${r.date}</td>
+          ${section === 'all' ? `<td>${typeNames[r.type]}</td>` : ''}
+          <td>${r.name}</td>
+          <td>${toFa(r.qty)}</td>
+          <td>${toFa(r.price)}</td>
+          <td>${toFa(r.total)}</td>
+          <td>${r.note || '-'}</td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('printArea').innerHTML = `
+      <div class="p-header">
+        <div>
+          <h2>تاسیسات و تعمیرات بهار</h2>
+          <p>${titles[section]} — دوره: ${formatMonthLabel(filterKey)}</p>
+        </div>
+        <div>تاریخ چاپ: ${getTodayShamsi()}</div>
+      </div>
+      <table class="p-table">
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>تاریخ</th>
+            ${section === 'all' ? '<th>بخش</th>' : ''}
+            <th>شرح کالا / خدمات</th>
+            <th>تعداد</th>
+            <th>فی (تومان)</th>
+            <th>جمع کل (تومان)</th>
+            <th>توضیحات</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="p-footer">
+        <span>تعداد کل ردیف‌ها: ${toFa(filtered.length)}</span>
+        <span>جمع کل مبلغ: ${toFa(totalSum)} تومان</span>
+      </div>
+    `;
+
+    window.print();
+  }
+
+  /* Backup */
+  function openBackup() { document.getElementById('backupModal').classList.add('open'); }
+  function closeBackup() { document.getElementById('backupModal').classList.remove('open'); }
+
+  function exportJSON() {
     const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'bahar-backup.json';
+    a.download = `bahar-backup-${getTodayShamsi().replace(/\//g, '-')}.json`;
     a.click();
   }
 
-  function importData(e) {
+  function importJSON(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -303,15 +972,18 @@
         const data = JSON.parse(ev.target.result);
         if (Array.isArray(data)) {
           records = data;
-          localStorage.setItem('bahar_records', JSON.stringify(records));
+          localStorage.setItem('bahar_tasisat_v3', JSON.stringify(records));
+          populateFilters();
           render();
+          closeBackup();
           alert('اطلاعات با موفقیت بازیابی شد.');
         }
-      } catch { alert('فایل نامعتبر است.'); }
+      } catch { alert('فایل پشتیبان نامعتبر است.'); }
     };
     reader.readAsText(file);
   }
 
+  populateFilters();
   render();
 </script>
 </body>
